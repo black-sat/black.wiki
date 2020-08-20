@@ -1,6 +1,3 @@
-# Bounded Lᴛʟ sAtisfiability ChecKer
-
-
 BLACK (short for Bounded Ltl sAtisfiability ChecKer) is a tool for testing the
 satisfiability of LTL formulas based on the SAT encoding of the tableau method
 described [here][Reynolds]. An in depth description of the encoding and the
