@@ -29,8 +29,8 @@ To enable other backends, or to make it work on different distributions, compili
 ## Installation from source
 Compiling and installing BLACK from source needs a few things:
 
-1. A C++17 compliant compiler, *e.g.* GCC ≥ 8.2 or clang ≥ 7
-    (Xcode ≥ 10.2 available on macOS Mojave)
+1. A C++17 compliant compiler, *e.g.* GCC ≥ 8.2 or clang ≥ 7.  
+   (Xcode ≥ 10.2 available on macOS Mojave)
 2. [CMake][CMake] 3.10 or upper (see below)
 3. [zlib][zlib] 1.x
 4. [libfmt][libfmt] 5.x or 6.x
