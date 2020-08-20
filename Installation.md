@@ -20,7 +20,7 @@ Binary packages are available for Ubuntu ≥ 20.04, Fedora ≥ 32, and CentOS/RH
 
 | Ubuntu ≥ 20.04             | Fedora ≥ 32, CentOS/RHEL ≥ 8 |
 |----------------------------|------------------------------|
-| [Download v0.1.1][pkg.deb] | [Download v0.1.1][pkg.rpm]   |
+| [![Download](https://badgen.net/badge/Download%20v0.1.1/.deb/green)][pkg.deb] | [![Download](https://badgen.net/badge/Download%20v0.1.1/.rpm/green)][pkg.rpm]   |
 | How to install:<br/>`sudo apt install ⟨file⟩` | How to install:<br/>`sudo dnf install ⟨file⟩` |
 
 The packages should work also on other recent Debian-based or Red Hat-based distributions, provided the needed dependencies are available. Both packages are compiled with the Glucose and Z3 backends builtin.
