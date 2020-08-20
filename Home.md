@@ -14,8 +14,8 @@ These pages, instead, document the use of the tool.
 
 ## Table of contents
 
-1. Installation
-2. Usage
+1. [Installation](https://github.com/black-sat/black/wiki/Installation)
+2. [Usage](https://github.com/black-sat/black/wiki/Usage)
 3. (coming soon...) BLACK Library API
 
 
