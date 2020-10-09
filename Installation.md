@@ -66,7 +66,7 @@ Then, follow these instructions to compile BLACK.
 
    ```
    $ sudo apt install libgmp-dev
-   $ ./download-mathsat5.sh
+   $ ./download-mathsat.sh
    ```
    </details>
    <details>
@@ -74,7 +74,7 @@ Then, follow these instructions to compile BLACK.
 
    ```
    $ sudo yum install gmp-devel gmp-c++
-   $ ./download-mathsat5.sh
+   $ ./download-mathsat.sh
    ```
    </details>
    </details>
