@@ -20,7 +20,7 @@ Binary packages are available for Ubuntu ≥ 20.04, Fedora ≥ 32, and CentOS/RH
 
 | Ubuntu ≥ 20.04             | Fedora ≥ 32, CentOS/RHEL ≥ 8 |
 |----------------------------|------------------------------|
-| [![Download](https://badgen.net/badge/Download%20v0.1.1/.deb/green)][pkg.deb] | [![Download](https://badgen.net/badge/Download%20v0.1.1/.rpm/green)][pkg.rpm]   |
+| [![Download](https://badgen.net/badge/Download%20v0.2.0/.deb/green)][pkg.deb] | [![Download](https://badgen.net/badge/Download%20v0.2.0/.rpm/green)][pkg.rpm]   |
 | How to install:<br/>`sudo apt install ⟨file⟩` | How to install:<br/>`sudo dnf install ⟨file⟩` |
 
 The packages should work also on other recent Debian-based or Red Hat-based distributions, provided the needed dependencies are available. Both packages are compiled with the Glucose and Z3 backends builtin.
@@ -32,16 +32,16 @@ Compiling and installing BLACK from source needs a few things:
 1. A C++17 compliant compiler, *e.g.* GCC ≥ 8.2 or clang ≥ 7.  
    (Xcode ≥ 10.2 available on macOS Mojave)
 2. [CMake][CMake] 3.10 or upper (see below)
-3. [zlib][zlib] 1.x
 4. [libfmt][libfmt] 5.x or 6.x
-5. [Hopscotch-map][hopscotch] v.2.8
+5. [z3][z3] 4.8.x
+6. [Hopscotch-map][hopscotch] v.2.8
 
 Optionally:
 
 4. [MathSAT][MathSAT] 5.5 or later
-5. [Z3][Z3] 4.4 or later
-5. [CryptoMiniSAT][CMS] 5.x
-6. [MiniSAT][MiniSAT] 2.2
+5. [zlib][zlib] 1.x (for the built-in Glucose backend)
+6. [CryptoMiniSAT][CMS] 5.x
+7. [MiniSAT][MiniSAT] 2.2
 
 How to install the dependencies varies from system to system. Most of them are available from Homebrew on macOS or from your distribution's package manager. If not, they can be compiled from source pretty easily.
 
@@ -57,8 +57,8 @@ Then, follow these instructions to compile BLACK.
     The default backend SAT solver is Glucose, which is built into
    BLACK's sources and does not need to be installed separately. 
    
-   The MiniSAT, CryptoMiniSAT, and Z3 backends will be automatically if their
-   installation is found on the system.  
+   The MiniSAT, CryptoMiniSAT, and Glucose backends will be automatically if they
+   and their dependencies are found on the system.  
    
    To enable the MathSAT backend and install its dependencies, proceed as follows:
    <details>
@@ -103,5 +103,5 @@ Then, follow these instructions to compile BLACK.
 [libfmt]: https://github.com/fmtlib/fmt
 [Homebrew]: https://brew.sh
 [hopscotch]: https://github.com/Tessil/hopscotch-map
-[pkg.deb]: https://github.com/black-sat/black/releases/download/v0.1.1/black-sat-0.1.1-1.x86_64.deb
-[pkg.rpm]: https://github.com/black-sat/black/releases/download/v0.1.1/black-sat-0.1.1-1.x86_64.rpm
+[pkg.deb]: https://github.com/black-sat/black/releases/download/v0.2.0/black-sat-0.2.0-1.x86_64.deb
+[pkg.rpm]: https://github.com/black-sat/black/releases/download/v0.2.0/black-sat-0.2.0-1.x86_64.rpm
