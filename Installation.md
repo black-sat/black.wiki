@@ -82,10 +82,11 @@ Then, follow these instructions to compile BLACK.
 3. Create a `build` directory and `cd` into it:
    ```
    $ mkdir build
+   $ cd build
    ```
-4. Run `cmake`, pointing it to the `build` directory
+4. Run `cmake`
    ```
-   $ cmake -S . -B build
+   $ cmake .. 
    ```
 5. Build, test (optional), and install the tool
    ```
