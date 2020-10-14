@@ -92,7 +92,7 @@ Then, follow these instructions to compile BLACK.
    ```
    $ make
    $ make test
-   $ make install
+   $ sudo make install # requires administrator privileges
    ```
 
 [CMake]: https://cmake.org
