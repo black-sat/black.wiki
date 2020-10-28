@@ -32,7 +32,7 @@ The tool accepts a file name as a command line argument, and checks the
 satisfiability of the LTL formula contained in the file:
 
 ```
-$ black benchmarks/formulas/acacia/demo-v3/demo-v3/demo-v3_1.pltl 
+$ black benchmarks/formulas/future_only/acacia/demo-v3/demo-v3/demo-v3_1.pltl 
 SAT
 ```
 
