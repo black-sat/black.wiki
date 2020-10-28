@@ -1,4 +1,4 @@
-See the [Installation] page for instruction on how to install BLACK.
+See the [Installation](https://github.com/black-sat/black/wiki/Installation) page for instruction on how to install BLACK.
 
 Once installed, run `black --help` for a brief usage help:
 ```
