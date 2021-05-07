@@ -16,7 +16,7 @@ $ brew install black-sat
 ```
 
 ## Installation on Linux
-Binary packages are available for Ubuntu ≥ 20.04, Fedora ≥ 32, and CentOS/RHEL ≥ 8. 
+Binary packages are available for Ubuntu ≥ 20.04 and Fedora 34. 
 
 | Ubuntu ≥ 20.04             | Fedora 34 |
 |----------------------------|------------------------------|
