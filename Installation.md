@@ -18,7 +18,7 @@ $ brew install black-sat
 ## Installation on Linux
 Binary packages are available for Ubuntu ≥ 20.04, Fedora ≥ 32, and CentOS/RHEL ≥ 8. 
 
-| Ubuntu ≥ 20.04             | Fedora 34, CentOS/RHEL 8 |
+| Ubuntu ≥ 20.04             | Fedora 34 |
 |----------------------------|------------------------------|
 | [![Download](https://badgen.net/badge/Download%20v0.4.0/.deb/green)][pkg.deb] | [![Download](https://badgen.net/badge/Download%20v0.4.0/.rpm/green)][pkg.rpm]   |
 | How to install:<br/>`sudo apt install ⟨file⟩` | How to install:<br/>`sudo dnf install ⟨file⟩` |
