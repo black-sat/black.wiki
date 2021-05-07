@@ -18,9 +18,9 @@ $ brew install black-sat
 ## Installation on Linux
 Binary packages are available for Ubuntu ≥ 20.04, Fedora ≥ 32, and CentOS/RHEL ≥ 8. 
 
-| Ubuntu ≥ 20.04             | Fedora ≥ 32, CentOS/RHEL ≥ 8 |
+| Ubuntu ≥ 20.04             | Fedora 34, CentOS/RHEL 8 |
 |----------------------------|------------------------------|
-| [![Download](https://badgen.net/badge/Download%20v0.2.0/.deb/green)][pkg.deb] | [![Download](https://badgen.net/badge/Download%20v0.2.0/.rpm/green)][pkg.rpm]   |
+| [![Download](https://badgen.net/badge/Download%20v0.4.0/.deb/green)][pkg.deb] | [![Download](https://badgen.net/badge/Download%20v0.4.0/.rpm/green)][pkg.rpm]   |
 | How to install:<br/>`sudo apt install ⟨file⟩` | How to install:<br/>`sudo dnf install ⟨file⟩` |
 
 The packages should work also on other recent Debian-based or Red Hat-based distributions, provided the needed dependencies are available. Both packages are compiled with the Glucose and Z3 backends builtin.
@@ -104,5 +104,5 @@ Then, follow these instructions to compile BLACK.
 [libfmt]: https://github.com/fmtlib/fmt
 [Homebrew]: https://brew.sh
 [hopscotch]: https://github.com/Tessil/hopscotch-map
-[pkg.deb]: https://github.com/black-sat/black/releases/download/v0.2.0/black-sat-0.2.0-1.x86_64.deb
-[pkg.rpm]: https://github.com/black-sat/black/releases/download/v0.2.0/black-sat-0.2.0-1.x86_64.rpm
+[pkg.deb]: https://github.com/black-sat/black/releases/download/v0.4.0/black-sat-0.4.0-1.x86_64.deb
+[pkg.rpm]: https://github.com/black-sat/black/releases/download/v0.4.0/black-sat-0.4.0-1.x86_64.rpm
