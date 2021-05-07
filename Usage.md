@@ -99,10 +99,10 @@ $ black -m -o json -f '!q & G F p'
 }
 ```
 
-The `-k` (or `--bound`) command line option sets the maximum number of iterations
+The `-k`/`--bound` command line option sets the maximum number of iterations
 of the underlying algorithm (useful for very hard formulas).
 
-The `-B` (or `--sat-backend`) option sets the SAT backend to use. The list of 
+The `-B`/`--sat-backend` option sets the SAT backend to use. The list of 
 available backends can be retrieved by invoking `black` with the `--sat-backends` option.
 
 To directly invoke one of the SAT backends on a propositional problem, you can pass the
