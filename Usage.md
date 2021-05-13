@@ -60,7 +60,7 @@ The tool operates in three modes### , determined by the given subcommand.
 
 ## black solve
 
-This is the main modality of the tool: the LTL satisfiability checker!
+This is the main mode of the tool: the LTL satisfiability checker!
 The tool accepts a file name as a command line argument, and checks the 
 satisfiability of the LTL formula contained in the file:
 
