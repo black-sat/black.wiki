@@ -40,7 +40,7 @@ Compiling and installing BLACK from source needs a few things:
 Optionally:
 
 4. [MathSAT][MathSAT] 5.5 or later
-5. [zlib][zlib] 1.x (for the built-in Glucose backend)
+5. [zlib][zlib] 1.x (for the MathSAT and MiniSAT backends)
 6. [CryptoMiniSAT][CMS] 5.x
 7. [MiniSAT][MiniSAT] 2.2
 
