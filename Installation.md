@@ -34,7 +34,8 @@ Compiling and installing BLACK from source needs a few things:
 2. [CMake][CMake] 3.10 or upper (see below)
 4. [libfmt][libfmt] 5.x or 6.x
 5. [z3][z3] 4.8.x
-6. [Hopscotch-map][hopscotch] v.2.8
+6. [Hopscotch-map][hopscotch] v.2.8 or later
+7. [nlohmann-json][nlohmann] v.3.5 or later
 
 Optionally:
 
@@ -104,5 +105,6 @@ Then, follow these instructions to compile BLACK.
 [libfmt]: https://github.com/fmtlib/fmt
 [Homebrew]: https://brew.sh
 [hopscotch]: https://github.com/Tessil/hopscotch-map
+[nlohmann]: https://github.com/nlohmann/json
 [pkg.deb]: https://github.com/black-sat/black/releases/download/v0.5.0/black-sat-0.5.0-1.x86_64.deb
 [pkg.rpm]: https://github.com/black-sat/black/releases/download/v0.5.0/black-sat-0.5.0-1.x86_64.rpm
