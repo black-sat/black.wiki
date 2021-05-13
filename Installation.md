@@ -23,7 +23,7 @@ Binary packages are available for Ubuntu ≥ 20.04 and Fedora 34.
 | [![Download](https://badgen.net/badge/Download%20v0.5.0/.deb/green)][pkg.deb] | [![Download](https://badgen.net/badge/Download%20v0.5.0/.rpm/green)][pkg.rpm]   |
 | How to install:<br/>`sudo apt install ⟨file⟩` | How to install:<br/>`sudo dnf install ⟨file⟩` |
 
-The packages should work also on other recent Debian-based or Red Hat-based distributions, provided the needed dependencies are available. Both packages are compiled with the Glucose and Z3 backends builtin.
+The packages should work also on other recent Debian-based or Red Hat-based distributions, provided the needed dependencies are available. Both packages are compiled with the CryptoMiniSAT and Z3 backends builtin.
 To enable other backends, or to make it work on different distributions, compiling BLACK from source is the way forward.
 
 ## Installation from source
