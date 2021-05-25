@@ -20,7 +20,7 @@ Binary packages are available for Ubuntu ≥ 20.04 and Fedora 34.
 
 | Ubuntu ≥ 20.04             | Fedora 34 |
 |----------------------------|------------------------------|
-| [![Download](https://badgen.net/badge/Download%20v0.5.2/.deb/green)][pkg.deb] | [![Download](https://badgen.net/badge/Download%20v0.5.2/.rpm/green)][pkg.rpm]   |
+| [![Download](https://badgen.net/badge/Download%20v0.6.1/.deb/green)][pkg.deb] | [![Download](https://badgen.net/badge/Download%20v0.6.1/.rpm/green)][pkg.rpm]   |
 | How to install:<br/>`sudo apt install ⟨file⟩` | How to install:<br/>`sudo dnf install ⟨file⟩` |
 
 The packages should work also on other recent Debian-based or Red Hat-based distributions, provided the needed dependencies are available. Both packages are compiled with the CryptoMiniSAT and Z3 backends builtin.
@@ -106,5 +106,5 @@ Then, follow these instructions to compile BLACK.
 [Homebrew]: https://brew.sh
 [hopscotch]: https://github.com/Tessil/hopscotch-map
 [nlohmann]: https://github.com/nlohmann/json
-[pkg.deb]: https://github.com/black-sat/black/releases/download/v0.5.2/black-sat-0.5.2-1.x86_64.deb
-[pkg.rpm]: https://github.com/black-sat/black/releases/download/v0.5.2/black-sat-0.5.2-1.x86_64.rpm
+[pkg.deb]: https://github.com/black-sat/black/releases/download/v0.6.1/black-sat-0.6.1-1.x86_64.deb
+[pkg.rpm]: https://github.com/black-sat/black/releases/download/v0.6.1/black-sat-0.6.1-1.x86_64.rpm
