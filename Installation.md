@@ -26,6 +26,13 @@ Binary packages are available for Ubuntu ≥ 20.04 and Fedora 34.
 The packages should work also on other recent Debian-based or Red Hat-based distributions, provided the needed dependencies are available. Both packages are compiled with the CryptoMiniSAT and Z3 backends builtin.
 To enable other backends, or to make it work on different distributions, compiling BLACK from source is the way forward.
 
+## Installlation on Windows
+On Windows no installation is required, just download the self-contained ZIP archive:
+
+[![Download](https://badgen.net/badge/Download%20v0.6.1/.zip/green)][pkg.win]
+
+and unpack it anywhere. Then open the Command Prompt or PowerShell, `cd` into the directory and call the `black` command.
+
 ## Installation from source
 Compiling and installing BLACK from source needs a few things:
 
@@ -108,3 +115,4 @@ Then, follow these instructions to compile BLACK.
 [nlohmann]: https://github.com/nlohmann/json
 [pkg.deb]: https://github.com/black-sat/black/releases/download/v0.6.1/black-sat-0.6.1-1.x86_64.deb
 [pkg.rpm]: https://github.com/black-sat/black/releases/download/v0.6.1/black-sat-0.6.1-1.x86_64.rpm
+[pkg.win]: https://github.com/black-sat/black/releases/download/v0.6.1/black-0.6.1-win-x64.zip
