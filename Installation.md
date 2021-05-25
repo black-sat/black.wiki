@@ -5,7 +5,8 @@ binary packages are available. Otherwise, BLACK can be compiled from source.
 
 1. [Installation on macOS](#installation-on-macos)
 2. [Installation on Linux](#installation-on-linux)
-3. [Installation from source](#installation-from-source)
+3. [Installation on Windows](#installation-on-windows)
+4. [Installation from source](#installation-from-source)
 
 ## Installation on macOS
 On macOS, BLACK can be installed through the [Homebrew][Homebrew] package manager. To install Homebrew, just follow the very easy one-line instructions provided on their website. Then, BLACK can be installed as follows:
