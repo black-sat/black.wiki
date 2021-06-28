@@ -42,7 +42,7 @@ Compiling and installing BLACK from source needs a few things:
 2. [CMake][CMake] 3.10 or upper (see below)
 4. [libfmt][libfmt] 5.x or 6.x
 5. [z3][z3] 4.8.x
-6. [Hopscotch-map][hopscotch] v.2.8 or later
+6. [Hopscotch-map][hopscotch] v.2.x
 7. [nlohmann-json][nlohmann] v.3.5 or later
 
 Optionally:
