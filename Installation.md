@@ -114,6 +114,6 @@ Then, follow these instructions to compile BLACK.
 [Homebrew]: https://brew.sh
 [hopscotch]: https://github.com/Tessil/hopscotch-map
 [nlohmann]: https://github.com/nlohmann/json
-[pkg.deb]: https://github.com/black-sat/black/releases/download/v0.6.2/black-sat-0.6.3-1.x86_64.deb
-[pkg.rpm]: https://github.com/black-sat/black/releases/download/v0.6.2/black-sat-0.6.3-1.x86_64.rpm
-[pkg.win]: https://github.com/black-sat/black/releases/download/v0.6.2/black-0.6.3-win-x64.zip
+[pkg.deb]: https://github.com/black-sat/black/releases/download/v0.6.3/black-sat-0.6.3-1.x86_64.deb
+[pkg.rpm]: https://github.com/black-sat/black/releases/download/v0.6.3/black-sat-0.6.3-1.x86_64.rpm
+[pkg.win]: https://github.com/black-sat/black/releases/download/v0.6.3/black-0.6.3-win-x64.zip
