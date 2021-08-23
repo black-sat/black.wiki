@@ -27,7 +27,7 @@ Binary packages are available for Ubuntu ≥ 20.04 and Fedora 34.
 The packages should work also on other recent Debian-based or Red Hat-based distributions, provided the needed dependencies are available. Both packages are compiled with the CryptoMiniSAT and Z3 backends builtin.
 To enable other backends, or to make it work on different distributions, compiling BLACK from source is the way forward.
 
-## Installlation on Windows
+## Installation on Windows
 On Windows no installation is required, just download the self-contained ZIP archive:
 
 [![Download](https://badgen.net/badge/Download%20v0.6.3/.zip/green)][pkg.win]
