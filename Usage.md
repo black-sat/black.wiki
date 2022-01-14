@@ -3,7 +3,8 @@ It supports LTL, LTLf (LTL over finite traces) and LTLf modulo theories, where
 proposition symbols are replaced by first-order formulas over selected theories,
 in the spirit of Satisfiability Modulo Theory.
 
-For an exhaustive description of the input syntax of formulas see [syntax]. 
+For an exhaustive description of the input syntax of formulas see
+[Syntax][syntax]. 
 
 See the [Installation](https://github.com/black-sat/black/wiki/Installation) page for 
 instruction on how to install BLACK.
@@ -246,4 +247,4 @@ solved by the selected backend. The `-B`/`--sat-backend` option selects the back
 can be listed with the `--sat-backends` option. 
 
 
-[syntax]: https://github.com/black-sat/black/wiki/Installation
+[syntax]: https://github.com/black-sat/black/wiki/Syntax
