@@ -1,24 +1,34 @@
-See the [Installation](https://github.com/black-sat/black/wiki/Installation) page for instruction on how to install BLACK.
+BLACK is a satisfiability checker for Linear Temporal Logic (LTL) and similar logics.
+It supports LTL, LTLf (LTL over finite traces) and LTLf modulo theories, where
+proposition symbols are replaced by first-order formulas over selected theories,
+in the spirit of Satisfiability Modulo Theory.
 
-Once installed, run `black --help` for a brief usage help:
+For an exhaustive description of the input syntax of formulas see [syntax]. 
+
+See the [Installation](https://github.com/black-sat/black/wiki/Installation) page for 
+instruction on how to install BLACK.
+
+For the usage of the tool itself, follow this document.
+
+Once installed, you can run `black --help` for a brief usage description:
 ```
 $ black --help
 
 BLACK - Bounded Lᴛʟ sAtisfiability ChecKer
-        version 0.5.0
+        version 0.7.0
 
 
 SYNOPSIS
-   ./black solve [-k <bound>] [-B <backend>] [--remove-past] [-m] [-o <fmt>]
-           [-f <formula>] [<file>]
+   black solve [-k <bound>] [-B <backend>] [--remove-past] [--finite] [-m] [-d
+         <sort>] [-s] [-o <fmt>] [-f <formula>] [--debug <debug>] [<file>]
 
-   ./black check -t <trace> [-e <result>] [-i <state>] [--verbose] [-f
-           <formula>] [<file>]
+   black check -t <trace> [-e <result>] [-i <state>] [--finite] [--verbose] [-f
+         <formula>] [<file>]
 
-   ./black dimacs [-B <backend>] <file>
-   ./black --sat-backends
-   ./black -v
-   ./black -h
+   black dimacs [-B <backend>] <file>
+   black --sat-backends
+   black -v
+   black -h
 
 OPTIONS
    solving mode: 
@@ -27,7 +37,19 @@ OPTIONS
        --remove-past               translate LTL+Past formulas into LTL before
                                    checking satisfiability
 
+       --finite                    treat formulas as LTLf and look for finite
+                                   models
+
        -m, --model                 print the model of the formula, if any
+       -d, --domain <sort>         select the domain for first-order variables.
+                                   Mandatory for first-order formulas.
+                                   Accepted domains: integers, reals
+       -s, --semi-decision         disable termination checks for unsatisfiable
+                                   formulas, speeding up the execution for
+                                   satisfiable ones.
+                                   Note: the use of `next(x)` terms in formulas
+                                   implies this option.
+
        -o, --output-format <fmt>   Output format.
                                    Accepted formats: readable, json
                                    Default: readable
@@ -41,6 +63,9 @@ OPTIONS
        -e, --expected <result>     expected result (useful in testing)
        -i, --initial-state <state> index of the initial state over which to
                                    evaluate the formula. Default: 0
+
+       --finite                    treat formulas as LTLf and expect a finite
+                                   model
 
        --verbose                   output a verbose log
        -f, --formula <formula>     formula against which to check the trace
@@ -56,13 +81,13 @@ OPTIONS
    -h, --help                      print this help message
 ```
 
-The tool operates in three modes### , determined by the given subcommand.
+The tool operates in three *modes*, determined by the given subcommand.
 
 ## black solve
 
-This is the main mode of the tool: the LTL satisfiability checker!
+This is the main mode of the tool: the satisfiability checker!
 The tool accepts a file name as a command line argument, and checks the 
-satisfiability of the LTL formula contained in the file:
+satisfiability of the formula contained in the file:
 
 ```
 $ black solve benchmarks/formulas/future_only/acacia/demo-v3/demo-v3/demo-v3_1.pltl 
@@ -76,6 +101,9 @@ Alternatively, a formula can be directly given on the command line with the
 $ black solve -f 'G F p'
 SAT
 ```
+
+With the `--finite` option, you ask BLACK to interpret the formula over 
+*finite traces*.
 
 With the `-m`/`--model` option, you ask BLACK to print a model of the formula,
 if it exists:
@@ -123,20 +151,58 @@ $ black solve -m -o json -f '!q & G F p'
 The `-k`/`--bound` command line option sets the maximum number of iterations
 of the underlying algorithm (useful for very hard formulas).
 
+Since BLACK uses an incremental algorithm, a termination check is required at
+each iteration to decide whether to stop or continue the computation. This
+termination check (the PRUNE rule of the underlying tableau) can be disabled
+with the `-s`/`--semi-decision` option. If this option is given, termination for
+*unsatisfiable* formulas is not guaranteed, but the solver can work faster on
+satisfiable ones.
+
 The `-B`/`--sat-backend` option sets the SAT backend to use. The list of 
 available backends can be retrieved by invoking `black` with the `--sat-backends` option.
 
+### Use with LTLfMT formulas
+
+If the input formulas contain any LTLf Modulo Theories syntax, BLACK requires
+the user to give the `-d/--domain` option, which specifies the domain over which
+variables have to be interpreted. Currently, BLACK does not support the
+declaration of custom sorts, and the only supported sorts are `integers` and
+`reals`.
+
+```
+$ black -d integers -f 'G(x = y + y)'
+SAT
+```
+
+Also, note that in this kind of formulas the `--finite` option is implied, since
+infinite trace semantics is not supported.
+
+If the input formula uses the `next` or `wnext` term constructors, termination
+for unsatisfiable formulas is not guaranteed, because the logic is undecidable.
+BLACK warns you about this issue:
+
+```
+black solve -d integers -f 'G(wnext(x) = y + y)'
+black: warning: use of `next` terms implies the --semi-decision option.
+black: warning: execution may not terminate.
+black: warning: pass the --semi-decision option explicitly to silence this warning.
+SAT
+```
+
+As you can see from the message, you can silence the warning by explicitly
+passing the `-s`/`--semi-decision` option.
+
 ## black check
 
-In this mode, the solver checks that a given trace is indeed a model for the given
-formula. The formula is given as a file or as a command-line argument with the `-f`/`--formula`
-option, as with `black solve`. The trace is given as a file with the `-t`/`--trace` option (which is required).
-For the formula or the trace file (but not both), if the filename is `-`, the tool reads from
-standard input.
+In this mode, the solver checks that a given trace is indeed a model for the
+given formula. The formula is given as a file or as a command-line argument with
+the `-f`/`--formula` option, as with `black solve`. The trace is given as a file
+with the `-t`/`--trace` option (which is required). For the formula or the trace
+file (but not both), if the filename is `-`, the tool reads from standard input.
 
-The trace file is read in the same format give in output by `black solve` with the `-o json` option.
-This means the `black check` option can be used to directly validate the output of the solver,
-for example:
+The trace file is read in the same format give in output by `black solve` with
+the `-o json` option. This means the `black check` option can be used to
+directly validate the output of the solver, for example:
 
 ```
 $ black solve -m -o json formula.pltl > trace.json
@@ -170,7 +236,8 @@ $ black solve -m -o json -f 'p | !p' | black check -t - -e UNSAT -f 'p | !p'
 MATCH
 ```
 
-In trace checking mode, `black` returns a non-zero status code whenever the checking fails, useful in shell scripts.
+In trace checking mode, `black` returns a non-zero status code whenever the
+checking fails, useful in shell scripts.
 
 ## black dimacs
 
@@ -179,3 +246,4 @@ solved by the selected backend. The `-B`/`--sat-backend` option selects the back
 can be listed with the `--sat-backends` option. 
 
 
+[syntax]: https://github.com/black-sat/black/wiki/Installation
