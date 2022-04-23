@@ -21,7 +21,7 @@ Binary packages are available for Ubuntu ≥ 20.04 and Fedora 34.
 
 | Ubuntu ≥ 20.04             | Fedora 34 |
 |----------------------------|------------------------------|
-| [![Download](https://badgen.net/badge/Download%20v0.7.1/.deb/green)][pkg.deb] | [![Download](https://badgen.net/badge/Download%20v0.7.1/.rpm/green)][pkg.rpm]   |
+| [![Download](https://badgen.net/badge/Download%20v0.7.2/.deb/green)][pkg.deb] | [![Download](https://badgen.net/badge/Download%20v0.7.2/.rpm/green)][pkg.rpm]   |
 | How to install:<br/>`sudo apt install ⟨file⟩` | How to install:<br/>`sudo dnf install ⟨file⟩` |
 
 The packages should work also on other recent Debian-based or Red Hat-based distributions, provided the needed dependencies are available. Both packages are compiled with the CryptoMiniSAT and Z3 backends builtin.
@@ -30,7 +30,7 @@ To enable other backends, or to make it work on different distributions, compili
 ## Installation on Windows
 On Windows no installation is required, just download the self-contained ZIP archive:
 
-[![Download](https://badgen.net/badge/Download%20v0.7.1/.zip/green)][pkg.win]
+[![Download](https://badgen.net/badge/Download%20v0.7.2/.zip/green)][pkg.win]
 
 and unpack it anywhere. Then open the Command Prompt or PowerShell, `cd` into the directory and call the `black` command.
 
@@ -114,6 +114,6 @@ Then, follow these instructions to compile BLACK.
 [Homebrew]: https://brew.sh
 [hopscotch]: https://github.com/Tessil/hopscotch-map
 [nlohmann]: https://github.com/nlohmann/json
-[pkg.deb]: https://github.com/black-sat/black/releases/download/v0.7.1/black-sat-0.7.1-1.x86_64.deb
-[pkg.rpm]: https://github.com/black-sat/black/releases/download/v0.7.1/black-sat-0.7.1-1.x86_64.rpm
-[pkg.win]: https://github.com/black-sat/black/releases/download/v0.7.1/black-0.7.1-win-x64.zip
+[pkg.deb]: https://github.com/black-sat/black/releases/download/v0.7.2/black-sat-0.7.2-1.x86_64.deb
+[pkg.rpm]: https://github.com/black-sat/black/releases/download/v0.7.2/black-sat-0.7.2-1.x86_64.rpm
+[pkg.win]: https://github.com/black-sat/black/releases/download/v0.7.2/black-0.7.2-win-x64.zip

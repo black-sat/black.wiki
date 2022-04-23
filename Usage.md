@@ -16,7 +16,7 @@ Once installed, you can run `black --help` for a brief usage description:
 $ black --help
 
 BLACK - Bounded Lᴛʟ sAtisfiability ChecKer
-        version 0.7.0
+        version 0.7.2
 
 
 SYNOPSIS
