@@ -19,9 +19,9 @@ $ brew install black-sat
 ## Installation on Linux
 Binary packages are available for Ubuntu ≥ 20.04 and Fedora 34. 
 
-| Ubuntu ≥ 20.04             | Fedora 34 |
+| Ubuntu ≥ 22.04             | Fedora 36 |
 |----------------------------|------------------------------|
-| [![Download](https://badgen.net/badge/Download%20v0.7.3/.deb/green)][pkg.deb] | [![Download](https://badgen.net/badge/Download%20v0.7.3/.rpm/green)][pkg.rpm]   |
+| [![Download](https://badgen.net/badge/Download%20v0.7.4/.deb/green)][pkg.deb] | [![Download](https://badgen.net/badge/Download%20v0.7.4/.rpm/green)][pkg.rpm]   |
 | How to install:<br/>`sudo apt install ⟨file⟩` | How to install:<br/>`sudo dnf install ⟨file⟩` |
 
 The packages should work also on other recent Debian-based or Red Hat-based distributions, provided the needed dependencies are available. Both packages are compiled with the CryptoMiniSAT and Z3 backends builtin.
@@ -30,7 +30,7 @@ To enable other backends, or to make it work on different distributions, compili
 ## Installation on Windows
 On Windows no installation is required, just download the self-contained ZIP archive:
 
-[![Download](https://badgen.net/badge/Download%20v0.7.3/.zip/green)][pkg.win]
+[![Download](https://badgen.net/badge/Download%20v0.7.4/.zip/green)][pkg.win]
 
 and unpack it anywhere. Then open the Command Prompt or PowerShell, `cd` into the directory and call the `black` command.
 
@@ -114,6 +114,6 @@ Then, follow these instructions to compile BLACK.
 [Homebrew]: https://brew.sh
 [hopscotch]: https://github.com/Tessil/hopscotch-map
 [nlohmann]: https://github.com/nlohmann/json
-[pkg.deb]: https://github.com/black-sat/black/releases/download/v0.7.3/black-sat-0.7.3-1.x86_64.deb
-[pkg.rpm]: https://github.com/black-sat/black/releases/download/v0.7.3/black-sat-0.7.3-1.x86_64.rpm
-[pkg.win]: https://github.com/black-sat/black/releases/download/v0.7.3/black-0.7.3-win-x64.zip
+[pkg.deb]: https://github.com/black-sat/black/releases/download/v0.7.4/black-sat-0.7.4-1.x86_64.deb
+[pkg.rpm]: https://github.com/black-sat/black/releases/download/v0.7.4/black-sat-0.7.4-1.x86_64.rpm
+[pkg.win]: https://github.com/black-sat/black/releases/download/v0.7.4/black-0.7.4-win-x64.zip
