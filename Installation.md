@@ -40,17 +40,18 @@ Compiling and installing BLACK from source needs a few things:
 1. A C++17 compliant compiler, *e.g.* GCC ≥ 8.2 or clang ≥ 7.  
    (Xcode ≥ 10.2 available on macOS Mojave)
 2. [CMake][CMake] 3.10 or upper (see below)
-4. [libfmt][libfmt] 5.x or 6.x
-5. [z3][z3] 4.8.x
-6. [Hopscotch-map][hopscotch] v.2.x
-7. [nlohmann-json][nlohmann] v.3.5 or later
+3. [libfmt][libfmt] 5.x or 6.x
+4. [z3][z3] 4.8.x
+5. [Hopscotch-map][hopscotch] v.2.x
+6. [nlohmann-json][nlohmann] v.3.5 or later
 
 Optionally:
 
-4. [MathSAT][MathSAT] 5.5 or later
-5. [zlib][zlib] 1.x (for the MathSAT and MiniSAT backends)
-6. [CryptoMiniSAT][CMS] 5.x
-7. [MiniSAT][MiniSAT] 2.2
+7. [MathSAT][MathSAT] 5.5 or later
+8. [zlib][zlib] 1.x (for the MathSAT and MiniSAT backends)
+9. [CryptoMiniSAT][CMS] 5.x
+10. [MiniSAT][MiniSAT] 2.2
+11. [cvc5][cvc5] 1.0
 
 How to install the dependencies varies from system to system. Most of them are available from Homebrew on macOS or from your distribution's package manager. If not, they can be compiled from source pretty easily.
 
@@ -63,13 +64,9 @@ Then, follow these instructions to compile BLACK.
    $ cd black
    ```
 2. <details><summary><strong>Optional</strong> Additional SAT backends</summary>
-    The default backend SAT solver is Glucose, which is built into
-   BLACK's sources and does not need to be installed separately. 
+   The [MiniSAT][MiniSAT], [CryptoMiniSAT][CMS], [Z3][z3], and [cvc5][cvc5] backends will be automatically enabled if they and their dependencies are found on the system.
    
-   The MiniSAT, CryptoMiniSAT, and Glucose backends will be automatically if they
-   and their dependencies are found on the system.  
-   
-   To enable the MathSAT backend and install its dependencies, proceed as follows:
+   Since MathSAT is distributed in binary-only form, we provide a script to download it and unpack it in BLACK's source tree.
    <details>
    <summary>On Ubuntu and other Debian-based distributions</summary>
 
@@ -86,6 +83,8 @@ Then, follow these instructions to compile BLACK.
    $ ./download-mathsat.sh
    ```
    </details>
+   
+   The other backends can be built from their source (see their websites linked above) or installed from your distribution's package manager (*e.g.* Z3 is packaged both on Debian/Ubuntu and RedHat/Fedora).
    </details>
 
 3. Create a `build` directory and `cd` into it:
@@ -97,6 +96,21 @@ Then, follow these instructions to compile BLACK.
    ```
    $ cmake .. 
    ```
+   Additional options to `cmake` can be passed with the syntax `-DOPTION=VALUE`:
+   - `ENABLE_MATHSAT=YES/NO`: whether to enable the MathSAT backend (default `YES`, if found)
+   - `ENABLE_CMSAT=YES/NO`: whether to enable the CryptoMiniSAT backend (default `YES`, if found)
+   - `ENABLE_Z3=YES/NO`: whether to enable the Z3 backend (default `YES`, if found)
+   - `ENABLE_CVC5=YES/NO`: whether to enable the cvc5 backend (default `YES`, if found)
+   - `ENABLE_MINISAT=YES/NO`: whether to enable the MiniSAT backend (default `YES`, if found)
+   - `BLACK_DEFAULT_BACKEND=<backend>`: default backend (default: `z3`, if found).
+     Accepted values: `mathsat`, `cmsat`, `z3`, `cvc5`, `minisat`
+   - `ENABLE_FORMULAS_TESTS=YES/NO`: whether to enable the formulas test suite (default `YES`)
+   - `BLACK_TESTS_SAT_BACKEND=<backend>`: backend to run the tests with `ctest`
+
+   Recall some useful standard `cmake` options:
+   - `CMAKE_INSTALL_PREFIX=<path>`: the install prefix for `make install`
+   - `CMAKE_BUILD_TYPE=<configuration>`: whether to configure a debug or release build.
+   Accepted values: `Release`, `Debug` (default: `Release`).
 5. Build, test (optional), and install the tool
    ```
    $ make
@@ -109,6 +123,7 @@ Then, follow these instructions to compile BLACK.
 [CMS]: https://github.com/msoos/cryptominisat
 [MiniSAT]: http://minisat.se/
 [Z3]: https://github.com/Z3Prover/z3
+[cvc5]: https://cvc5.github.io
 [MathSAT]: http://mathsat.fbk.eu
 [libfmt]: https://github.com/fmtlib/fmt
 [Homebrew]: https://brew.sh
