@@ -69,7 +69,7 @@ Then, follow these instructions to compile BLACK.
 
    The [MiniSAT][MiniSAT], [CryptoMiniSAT][CMS], and [cvc5][cvc5] backends will be automatically enabled if they and their dependencies are found on the system.
    
-   Since MathSAT is distributed in binary-only form, we provide a script to download it and unpack it in BLACK's source tree.
+   Since [MathSAT][MathSAT] is distributed in binary-only form, we provide a script to download it and unpack it in BLACK's source tree.
 
    - On Ubuntu and other Debian-based distributions:
       ```
