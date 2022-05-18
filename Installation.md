@@ -63,29 +63,27 @@ Then, follow these instructions to compile BLACK.
    $ git clone https://github.com/black-sat/black.git
    $ cd black
    ```
-2. <details><summary><strong>Optional</strong> Additional SAT backends</summary>
-   The [MiniSAT][MiniSAT], [CryptoMiniSAT][CMS], [Z3][z3], and [cvc5][cvc5] backends will be automatically enabled if they and their dependencies are found on the system.
+2. The default and recommended backend is [Z3][z3]. To install it, look at your     distribution's package manager (it is packaged both on Debian/Ubuntu and RedHat/Fedora) 
+   
+   <strong>Optional</strong> Additional SAT backends
+
+   The [MiniSAT][MiniSAT], [CryptoMiniSAT][CMS], and [cvc5][cvc5] backends will be automatically enabled if they and their dependencies are found on the system.
    
    Since MathSAT is distributed in binary-only form, we provide a script to download it and unpack it in BLACK's source tree.
-   <details>
-   <summary>On Ubuntu and other Debian-based distributions</summary>
 
-   ```
-   $ sudo apt install libgmp-dev
-   $ ./download-mathsat.sh
-   ```
-   </details>
-   <details>
-   <summary>On Fedora and other Red Hat-based distributions</summary>
+   - On Ubuntu and other Debian-based distributions:
+      ```
+      $ sudo apt install libgmp-dev
+      $ ./download-mathsat.sh
+      ```
 
-   ```
-   $ sudo yum install gmp-devel gmp-c++
-   $ ./download-mathsat.sh
-   ```
-   </details>
-   
+   - On Fedora and other Red Hat-based distributions:
+      ```
+      $ sudo yum install gmp-devel gmp-c++
+      $ ./download-mathsat.sh
+      ```
+
    The other backends can be built from their source (see their websites linked above) or installed from your distribution's package manager (*e.g.* Z3 is packaged both on Debian/Ubuntu and RedHat/Fedora).
-   </details>
 
 3. Create a `build` directory and `cd` into it:
    ```
