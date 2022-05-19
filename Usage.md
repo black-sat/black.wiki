@@ -162,7 +162,7 @@ satisfiable ones.
 The `-B`/`--sat-backend` option sets the SAT backend to use. The list of 
 available backends can be retrieved by invoking `black` with the `--sat-backends` option.
 
-### Use with LTLfMT formulas
+### Use with LTLf<sup>MT</sup> formulas
 
 If the input formulas contain any LTLf Modulo Theories syntax, BLACK requires
 the user to give the `-d/--domain` option, which specifies the domain over which
