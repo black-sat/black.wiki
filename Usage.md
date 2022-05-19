@@ -183,7 +183,7 @@ for unsatisfiable formulas is not guaranteed, because the logic is undecidable.
 BLACK warns you about this issue:
 
 ```
-black solve -d integers -f 'G(wnext(x) = y + y)'
+$ black solve -d integers -f 'G(wnext(x) = y + y)'
 black: warning: use of `next` terms implies the --semi-decision option.
 black: warning: execution may not terminate.
 black: warning: pass the --semi-decision option explicitly to silence this warning.
@@ -192,6 +192,11 @@ SAT
 
 As you can see from the message, you can silence the warning by explicitly
 passing the `-s`/`--semi-decision` option.
+
+```
+$ black solve -s -d integers -f 'G(wnext(x) = y + y)'
+SAT
+```
 
 ## black check
 
